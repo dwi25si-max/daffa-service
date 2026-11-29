@@ -69,6 +69,18 @@
                         </div>
                     </div>
 
+                    <!-- Role -->
+                    <div class="col-md-12">
+                        <label for="role" class="form-label fw-bold">Role <span class="text-danger">*</span></label>
+                        <select id="role" name="role" class="form-select @error('role') is-invalid @enderror" required>
+                            <option value="pelanggan" {{ old('role', $user->role) === 'pelanggan' ? 'selected' : '' }}>Pelanggan</option>
+                            <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Admin</option>
+                        </select>
+                        @error('role')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <!-- Password Baru (Opsional) -->
                     <div class="col-md-6">
                         <label for="password" class="form-label fw-bold">Password Baru <small class="text-muted fw-normal">(Opsional)</small></label>

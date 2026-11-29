@@ -44,6 +44,10 @@
                 <td>{{ $user->email }}</td>
             </tr>
             <tr>
+                <th>Role</th>
+                <td><span class="badge {{ $user->role === 'admin' ? 'bg-danger' : 'bg-secondary' }}">{{ $user->role_label }}</span></td>
+            </tr>
+            <tr>
                 <th>Status Password</th>
                 <td><span class="badge bg-success">Terenkripsi dengan Hash::make</span></td>
             </tr>

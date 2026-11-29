@@ -29,6 +29,7 @@
                             <th class="text-center" style="width: 70px;">No</th>
                             <th>Nama Lengkap</th>
                             <th>Email</th>
+                            <th>Role</th>
                             <th>Tanggal Registrasi</th>
                             <th class="text-center" style="width: 170px;">Aksi</th>
                         </tr>
@@ -48,6 +49,11 @@
                                     </div>
                                 </td>
                                 <td>{{ $u->email }}</td>
+                                <td>
+                                    <span class="badge {{ $u->role === 'admin' ? 'bg-danger' : 'bg-secondary' }}">
+                                        {{ $u->role_label }}
+                                    </span>
+                                </td>
                                 <td>{{ $u->created_at ? $u->created_at->format('d M Y, H:i') : '-' }}</td>
                                 <td class="text-center">
                                     <a href="{{ route('user.edit', $u->id) }}" class="btn btn-info btn-sm text-white">
@@ -64,7 +70,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center text-muted py-4">
+                                <td colspan="6" class="text-center text-muted py-4">
                                     Belum ada data user. Silakan klik tombol <strong>Tambah User</strong>.
                                 </td>
                             </tr>

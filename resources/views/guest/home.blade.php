@@ -11,10 +11,10 @@
             Aplikasi Manajemen Bengkel & Servis Mobil. Terapkan akses cepat untuk mengelola pelanggan dan user atau masuk ke sistem melalui halaman login.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{{ url('/auth') }}" class="btn btn-danger-custom btn-lg px-4 py-2 fw-bold shadow-sm">
+            <a href="{{ route('login') }}" class="btn btn-danger-custom btn-lg px-4 py-2 fw-bold shadow-sm">
                 <i class="fa fa-sign-in-alt me-2"></i> Masuk (Login)
             </a>
-            <a href="{{ url('/register') }}" class="btn btn-outline-secondary btn-lg px-4 py-2 fw-bold shadow-sm">
+            <a href="{{ route('register') }}" class="btn btn-outline-secondary btn-lg px-4 py-2 fw-bold shadow-sm">
                 <i class="fa fa-user-plus me-2"></i> Daftar Akun (Register)
             </a>
             <a href="{{ route('admin.dashboard') }}" class="btn btn-dark btn-lg px-4 py-2 fw-bold shadow-sm">

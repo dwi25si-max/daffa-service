@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -26,7 +26,36 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    /**
+     * Cek apakah user adalah Admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Cek apakah user adalah Pelanggan
+     */
+    public function isPelanggan(): bool
+    {
+        return $this->role === 'pelanggan';
+    }
+
+    /**
+     * Dapatkan label role yang mudah dibaca
+     */
+    public function getRoleLabelAttribute(): string
+    {
+        return match($this->role) {
+            'admin'     => 'Admin',
+            'pelanggan' => 'Pelanggan',
+            default     => ucfirst($this->role),
+        };
+    }
 
     /**
      * The attributes that should be hidden for serialization.

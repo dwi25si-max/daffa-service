@@ -33,6 +33,7 @@ class UserController extends Controller
         $request->validate([
             'name'                  => 'required|string|max:100',
             'email'                 => 'required|email|unique:users,email',
+            'role'                  => 'required|in:admin,pelanggan',
             'password'              => 'required|min:8|confirmed',
         ], [
             'name.required'         => 'Nama lengkap wajib diisi.',
@@ -41,6 +42,8 @@ class UserController extends Controller
             'email.required'        => 'Email wajib diisi.',
             'email.email'           => 'Format email tidak valid.',
             'email.unique'          => 'Email sudah terdaftar di sistem.',
+            'role.required'         => 'Role wajib dipilih.',
+            'role.in'               => 'Role tidak valid.',
             'password.required'     => 'Password wajib diisi.',
             'password.min'          => 'Password minimal harus 8 karakter.',
             'password.confirmed'    => 'Konfirmasi password tidak cocok.',
@@ -49,6 +52,7 @@ class UserController extends Controller
         User::create([
             'name'     => $request->name,
             'email'    => $request->email,
+            'role'     => $request->role,
             'password' => Hash::make($request->password),
         ]);
 
@@ -83,6 +87,7 @@ class UserController extends Controller
         $request->validate([
             'name'                  => 'required|string|max:100',
             'email'                 => 'required|email|unique:users,email,' . $user->id,
+            'role'                  => 'required|in:admin,pelanggan',
             'password'              => 'nullable|min:8|confirmed',
         ], [
             'name.required'         => 'Nama lengkap wajib diisi.',
@@ -91,6 +96,8 @@ class UserController extends Controller
             'email.required'        => 'Email wajib diisi.',
             'email.email'           => 'Format email tidak valid.',
             'email.unique'          => 'Email sudah terdaftar di sistem.',
+            'role.required'         => 'Role wajib dipilih.',
+            'role.in'               => 'Role tidak valid.',
             'password.min'          => 'Password minimal harus 8 karakter.',
             'password.confirmed'    => 'Konfirmasi password tidak cocok.',
         ]);
@@ -98,6 +105,7 @@ class UserController extends Controller
         $data = [
             'name'  => $request->name,
             'email' => $request->email,
+            'role'  => $request->role,
         ];
 
         if ($request->filled('password')) {

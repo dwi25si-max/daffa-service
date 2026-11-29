@@ -37,7 +37,7 @@
     <div class="row align-items-center">
         <div class="col-md-8">
             <h3 class="fw-bold heading-font mb-1">
-                Halo, {{ session('logged_user', 'Admin') }}! 👋
+                Halo, {{ Auth::user()->name ?? 'Admin' }}! 👋
             </h3>
             <p class="mb-0 text-white-50">
                 Anda berhasil masuk ke sistem manajemen bengkel <strong>Daffa Service</strong>. Kelola data pelanggan dan pengguna sistem dengan mudah.
@@ -45,7 +45,7 @@
         </div>
         <div class="col-md-4 text-md-end mt-3 mt-md-0">
             <span class="badge bg-danger fs-6 px-3 py-2 shadow-sm">
-                <i class="fa fa-shield-alt me-1"></i> Status: Administrator
+                <i class="fa fa-shield-alt me-1"></i> Role: {{ Auth::user()->role_label ?? 'Admin' }}
             </span>
         </div>
     </div>

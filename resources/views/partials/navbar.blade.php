@@ -14,21 +14,55 @@
                         <i class="fa fa-home me-1"></i> Home
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('auth*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/auth') }}">
-                        <i class="fa fa-sign-in-alt me-1"></i> Login
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('register*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/register') }}">
-                        <i class="fa fa-user-plus me-1"></i> Register
-                    </a>
-                </li>
-                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                    <a class="btn btn-outline-danger btn-sm" href="{{ route('admin.dashboard') }}">
-                        <i class="fa fa-tachometer-alt me-1"></i> Dashboard Admin
-                    </a>
-                </li>
+
+                @auth
+                    {{-- Jika sudah login: tampilkan nama, role, dan tombol logout --}}
+                    <li class="nav-item">
+                        <span class="nav-link text-white-50">
+                            <i class="fa fa-user-circle me-1"></i>
+                            {{ Auth::user()->name }}
+                            <span class="badge bg-danger ms-1" style="font-size: 0.7rem;">{{ Auth::user()->role_label }}</span>
+                        </span>
+                    </li>
+                    @if(Auth::user()->isAdmin())
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-outline-danger btn-sm" href="{{ route('admin.dashboard') }}">
+                                <i class="fa fa-tachometer-alt me-1"></i> Dashboard Admin
+                            </a>
+                        </li>
+                    @else
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-outline-info btn-sm" href="{{ route('pelanggan.home') }}">
+                                <i class="fa fa-home me-1"></i> Dashboard Pelanggan
+                            </a>
+                        </li>
+                    @endif
+                    <li class="nav-item ms-lg-2">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                <i class="fa fa-sign-out-alt me-1"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    {{-- Jika belum login: tampilkan Login, Register, Lupa Password --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('login*', 'auth*') ? 'active fw-bold text-white' : '' }}" href="{{ route('login') }}">
+                            <i class="fa fa-sign-in-alt me-1"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('register*') ? 'active fw-bold text-white' : '' }}" href="{{ route('register') }}">
+                            <i class="fa fa-user-plus me-1"></i> Register
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('lupa-password*', 'forgot-password*') ? 'active fw-bold text-white' : '' }}" href="{{ route('password.forgot') }}">
+                            <i class="fa fa-key me-1"></i> Lupa Password
+                        </a>
+                    </li>
+                @endauth
             </ul>
         </div>
     </div>

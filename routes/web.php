@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LayananController;
@@ -13,29 +14,21 @@ use Illuminate\Support\Facades\Route;
 | Web Routes - Daffa Service
 |--------------------------------------------------------------------------
 |
-| 1. Route Halaman Guest ('/'):
-|    - Mengambil data Layanan menggunakan ELOQUENT ORM (Layanan::with('teknisi')->get()).
-|    - Mengambil data Teknisi menggunakan QUERY BUILDER (DB::table('teknisi')->join(...)->get()).
-|    - Menampilkan data pada view 'index' yang sudah menerapkan Partial View modular.
-|
-| 2. Route Admin CRUD:
-|    - Pelanggan (PelangganController)
-|    - User (UserController)
-|    - Layanan (LayananController - ELOQUENT ORM)
-|    - Teknisi (TeknisiController - QUERY BUILDER)
+| 1. Route Halaman Guest ('/')
+| 2. Route Auth: Login (/login & /auth), Register, Lupa Password, Logout
+| 3. Route Admin CRUD (dilindungi middleware role:admin)
+| 4. Route Pelanggan (dilindungi middleware role:pelanggan)
 |
 */
 
-// Halaman Publik / Guest dengan Partial View
+// ─── Halaman Publik / Guest ───────────────────────────────────────────────────
 Route::get('/', function () {
-    // 1. Ambil data Layanan via ELOQUENT ORM beserta relasi Teknisi
     try {
         $layanan = Layanan::with('teknisi')->orderBy('id', 'asc')->get();
     } catch (\Throwable $e) {
         $layanan = collect();
     }
 
-    // 2. Ambil data Teknisi via QUERY BUILDER (Join dengan tabel layanan)
     try {
         $teknisi = DB::table('teknisi')
             ->join('layanan', 'teknisi.layanan_id', '=', 'layanan.id')
@@ -48,15 +41,42 @@ Route::get('/', function () {
     }
 
     return view('index', compact('layanan', 'teknisi'));
-})->name('dashboard');
+})->name('guest.home');
 
-// Resource Routes CRUD Admin
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('user', UserController::class);
-Route::resource('layanan', LayananController::class);
-Route::resource('teknisi', TeknisiController::class);
+// ─── Route Autentikasi ────────────────────────────────────────────────────────
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
-// Demo route bila dibutuhkan
+// Alias /auth agar link lama tetap berfungsi
+Route::get('/auth', [AuthController::class, 'showLogin'])->name('auth');
+Route::post('/auth', [AuthController::class, 'login']);
+
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Lupa Password
+Route::get('/lupa-password', [AuthController::class, 'showForgotPassword'])->name('password.forgot');
+Route::post('/lupa-password', [AuthController::class, 'resetPassword'])->name('password.reset.process');
+Route::get('/forgot-password', [AuthController::class, 'showForgotPassword']);
+
+// ─── Route Pelanggan (dilindungi middleware role:pelanggan) ───────────────────
+// Ditaruh sebelum Route::resource('pelanggan') agar /pelanggan/home tidak bentrok dengan pelanggan/{pelanggan}
+Route::middleware(['auth', 'role:pelanggan'])->group(function () {
+    Route::get('/pelanggan/home', [AuthController::class, 'pelangganHome'])->name('pelanggan.home');
+});
+
+// ─── Route Admin (dilindungi middleware role:admin) ───────────────────────────
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [AuthController::class, 'dashboard'])->name('admin.dashboard');
+    Route::resource('pelanggan', PelangganController::class);
+    Route::resource('user', UserController::class);
+    Route::resource('layanan', LayananController::class);
+    Route::resource('teknisi', TeknisiController::class);
+});
+
+// ─── Route Demo ──────────────────────────────────────────────────────────────
 Route::get('/demo-success', function () {
     return redirect()->route('pelanggan.index')
                      ->with('success', 'Operasi Berhasil!');

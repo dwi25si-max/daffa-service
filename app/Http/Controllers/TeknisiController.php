@@ -5,18 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Controller Teknisi: Diimplementasikan MURNI menggunakan QUERY BUILDER Laravel (DB Facade).
- * Semua operasi CRUD (Create, Read, Update, Delete) menggunakan DB::table('teknisi').
- */
 class TeknisiController extends Controller
 {
-    /**
-     * Display a listing of the resource (READ via Query Builder + JOIN).
-     */
     public function index()
     {
-        // Query Builder: Melakukan JOIN antara tabel teknisi dan layanan
+       
         $teknisi = DB::table('teknisi')
             ->join('layanan', 'teknisi.layanan_id', '=', 'layanan.id')
             ->select(
